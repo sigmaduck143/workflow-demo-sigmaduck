@@ -1,4 +1,4 @@
-from itertools import groupby
+
 
 
 def dedupe(items):
@@ -20,12 +20,11 @@ def dedupe_seen(items):
     return result
 
 
-def dedupe_sorted(items):
-    return [key for key, _ in groupby(sorted(items))]
-
 
 def dedupe_dict(items):
     return list(dict.fromkeys(items))
 
 
-CANDIDATES = {"seen": dedupe_seen, "sorted": dedupe_sorted, "dict": dedupe_dict}
+CANDIDATES = {"seen": dedupe_seen, "dict": dedupe_dict}
+
+dedupe = dedupe_dict
